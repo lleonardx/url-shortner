@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { HydratedDocument, Types } from 'mongoose';
+import { User } from './user.schema';
 
 export type ShortUrlDocument = HydratedDocument<ShortUrl>;
 
@@ -25,6 +26,9 @@ export class ShortUrl {
 
   @Prop({ type: Date, default: null })
   expiresAt: Date | null;
+
+  @Prop({ type: Types.ObjectId, ref: User.name, required: true, index: true })
+  createdBy: Types.ObjectId;
 }
 
 export const ShortUrlSchema = SchemaFactory.createForClass(ShortUrl);

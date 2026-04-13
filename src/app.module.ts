@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 
 import { ShortUrlModule } from './modules/short-url/short-url.module';
+import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -10,6 +12,8 @@ import { ShortUrlModule } from './modules/short-url/short-url.module';
       isGlobal: true,
     }),
     MongooseModule.forRoot(process.env.MONGO_URI as string),
+    UsersModule,
+    AuthModule,
     ShortUrlModule,
   ],
 })
