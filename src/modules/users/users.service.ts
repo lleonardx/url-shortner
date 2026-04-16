@@ -47,4 +47,29 @@ export class UsersService {
   async validatePassword(user: UserDocument, password: string) {
     return bcrypt.compare(password, user.passwordHash);
   }
+
+  async createAdmin(data: { name: string; email: string; password: string }) {
+    const email = data.email.trim().toLowerCase();
+  
+    const exists = await this.userModel.findOne({ email }).lean();
+    if (exists) {
+      throw new BadRequestException('E-mail já cadastrado');
+    }
+  
+    const passwordHash = await bcrypt.hash(data.password, 10);
+  
+    const admin = await this.userModel.create({
+      name: data.name.trim(),
+      email,
+      passwordHash,
+      role: 'admin',
+    });
+  
+    return admin;
+  }
+
+  async existsAdmin() {
+    const admin = await this.userModel.findOne({ role: 'admin' }).lean();
+    return !!admin;
+  }
 }

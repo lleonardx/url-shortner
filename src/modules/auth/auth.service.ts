@@ -4,6 +4,7 @@ import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { UserDocument } from '../../database/schemas/user.schema';
+import { CreateAdminDto } from './dto/create-admin.dto';
 
 @Injectable()
 export class AuthService {
@@ -62,5 +63,27 @@ export class AuthService {
         role: user.role,
       },
     };
+  }
+
+  async createAdmin(dto: CreateAdminDto) {
+    const bootstrapKey = process.env.ADMIN_BOOTSTRAP_KEY;
+  
+    if (!bootstrapKey || dto.bootstrapKey !== bootstrapKey) {
+      throw new UnauthorizedException('Bootstrap key inválida');
+    }
+  
+    const adminExists = await this.usersService.existsAdmin();
+  
+    if (adminExists) {
+      throw new UnauthorizedException('Já existe um administrador no sistema');
+    }
+  
+    const admin = await this.usersService.createAdmin({
+      name: dto.name,
+      email: dto.email,
+      password: dto.password,
+    });
+  
+    return this.buildAuthResponse(admin);
   }
 }
