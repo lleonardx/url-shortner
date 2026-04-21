@@ -19,6 +19,7 @@ import {
 } from '../../database/schemas/click-event.schema';
 import { CreateShortUrlDto } from './dto/create-short-url.dto';
 import { UpdateShortUrlDto } from './dto/update-short-url.dto';
+import { UpdateQrStyleDto } from '../auth/dto/update-qr-style.dto';
 
 @Injectable()
 export class ShortUrlService {
@@ -182,5 +183,37 @@ export class ShortUrlService {
       shortUrl: item,
       clicks,
     };
+  }
+
+  async updateQrStyle(id: string, dto: UpdateQrStyleDto, userId: string) {
+    const item = await this.ensureOwnership(id, userId);
+  
+    if (dto.qrForegroundColor !== undefined) {
+      item.qrForegroundColor = dto.qrForegroundColor;
+    }
+  
+    if (dto.qrBackgroundColor !== undefined) {
+      item.qrBackgroundColor = dto.qrBackgroundColor;
+    }
+  
+    if (dto.qrLogoDataUrl !== undefined) {
+      item.qrLogoDataUrl = dto.qrLogoDataUrl;
+    }
+  
+    if (dto.qrLogoSize !== undefined) {
+      item.qrLogoSize = dto.qrLogoSize;
+    }
+  
+    if (dto.qrLogoRounded !== undefined) {
+      item.qrLogoRounded = dto.qrLogoRounded;
+    }
+  
+    if (dto.qrPresetName !== undefined) {
+      item.qrPresetName = dto.qrPresetName;
+    }
+  
+    await item.save();
+  
+    return item;
   }
 }

@@ -14,6 +14,7 @@ import { CreateShortUrlDto } from './dto/create-short-url.dto';
 import { UpdateShortUrlDto } from './dto/update-short-url.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AuthUser } from '../auth/auth-user.decorator';
+import { UpdateQrStyleDto } from '../auth/dto/update-qr-style.dto';
 
 @Controller('short-urls')
 @UseGuards(JwtAuthGuard)
@@ -72,5 +73,14 @@ export class ShortUrlController {
     @AuthUser() user: { userId: string },
   ) {
     return this.shortUrlService.delete(id, user.userId);
+  }
+
+  @Patch(':id/qr-style')
+  updateQrStyle(
+    @Param('id') id: string,
+    @Body() dto: UpdateQrStyleDto,
+    @AuthUser() user: { userId: string },
+  ) {
+    return this.shortUrlService.updateQrStyle(id, dto, user.userId);
   }
 }

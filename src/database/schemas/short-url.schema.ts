@@ -29,6 +29,24 @@ export class ShortUrl {
 
   @Prop({ type: Types.ObjectId, ref: User.name, required: true, index: true })
   createdBy: Types.ObjectId;
+
+  @Prop({ type: String, default: '#000000' })
+  qrForegroundColor: string;
+
+  @Prop({ type: String, default: '#ffffff' })
+  qrBackgroundColor: string;
+
+  @Prop({ type: String, default: null })
+  qrLogoDataUrl: string | null;
+
+  @Prop({ type: Number, default: 64 })
+  qrLogoSize: number;
+
+  @Prop({ type: Boolean, default: false })
+  qrLogoRounded: boolean;
+
+  @Prop({ type: String, default: 'custom' })
+  qrPresetName: string;
 }
 
 export const ShortUrlSchema = SchemaFactory.createForClass(ShortUrl);
